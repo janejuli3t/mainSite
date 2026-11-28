@@ -1,0 +1,41 @@
+{{ define "main" }}
+<section class="home-section home-intro">
+  <header class="content-header"><h1 class="content-title">{{ .Title }}</h1></header>
+  <div class="content-body">{{ .Content }}</div>
+</section>
+
+{{- $sections := slice
+  (dict "path" "/writeups" "title" (i18n "latest_writeups") "n" 5)
+  (dict "path" "/bugbounty" "title" (i18n "bug_bounty") "n" 3)
+  (dict "path" "/estudos" "title" (i18n "study_notes") "n" 3)
+}}
+{{- range $s := $sections }}
+{{- with $sec := site.GetPage $s.path }}
+{{- $pages := first $s.n $sec.Pages.ByDate.Reverse }}
+{{- with $pages }}
+<section class="home-section">
+  <header class="section-header">
+    <h2 class="section-title">{{ $s.title }}</h2>
+    <a class="section-more" href="{{ $sec.RelPermalink }}">{{ i18n "see_all" }}</a>
+  </header>
+  <div class="listing-list">{{ range . }}{{ partial "listing.html" . }}{{ end }}</div>
+</section>
+{{- end }}
+{{- end }}
+{{- end }}
+
+{{- with site.GetPage "/projetos" }}{{ with .Pages }}
+<section class="home-section">
+  <header class="section-header"><h2 class="section-title">{{ i18n "projects" }}</h2></header>
+  <ul class="project-grid">
+    {{- range first 6 .ByWeight }}
+    <li><a class="project-card" href="{{ .RelPermalink }}">
+      <span class="project-name">{{ .Title }}</span>
+      {{- with .Description }}<span class="project-desc">{{ . }}</span>{{ end }}
+      {{- with .Params.stack }}<span class="project-stack">{{ delimit . " · " }}</span>{{ end }}
+    </a></li>
+    {{- end }}
+  </ul>
+</section>
+{{- end }}{{ end }}
+{{ end }}

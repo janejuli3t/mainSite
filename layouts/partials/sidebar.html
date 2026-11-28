@@ -1,0 +1,34 @@
+{{- $current := . }}
+<aside class="site-sidebar" aria-label="{{ i18n "site_nav" }}">
+  <section class="sidebar-section sidebar-section--primary">
+    <h2 class="sidebar-heading" id="nav-heading">{{ i18n "nav" }}</h2>
+    <nav aria-labelledby="nav-heading">
+      <ul class="sidebar-list">
+        {{- range site.Menus.main }}
+        {{- $active := eq $current.RelPermalink .URL }}
+        {{- with .Page }}{{ if and .IsSection (eq $current.Section .Section) }}{{ $active = true }}{{ end }}{{ end }}
+        {{- if and $current.IsHome (ne .URL site.Home.RelPermalink) }}{{ $active = false }}{{ end }}
+        <li><a class="site-nav-link{{ if $active }} is-active{{ end }}" href="{{ .URL }}"{{ if $active }} aria-current="page"{{ end }}>{{ .Name }}</a></li>
+        {{- end }}
+      </ul>
+    </nav>
+  </section>
+
+  {{- with site.Params.status }}
+  <section class="sidebar-section" aria-labelledby="status-heading">
+    <h2 class="sidebar-heading" id="status-heading">{{ i18n "status" }}</h2>
+    <ul class="sidebar-content status-list">
+      {{- range . }}
+      {{- /* "Rótulo: valor" → o rótulo (antes do primeiro ":") fica em destaque */}}
+      {{- $label := "" }}{{ $value := . }}
+      {{- if in . ":" }}
+        {{- $label = index (split . ":") 0 }}
+        {{- $value = replaceRE `^[^:]*:\s*` "" . }}
+      {{- end }}
+      <li>{{ with $label }}<span class="status-label">{{ . }}:</span> {{ end }}{{ $value }}</li>
+      {{- end }}
+    </ul>
+  </section>
+  {{- end }}
+
+</aside>

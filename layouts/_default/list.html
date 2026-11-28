@@ -1,0 +1,13 @@
+{{ define "main" }}
+<header class="content-header">
+  <h1 class="content-title">{{ .Title }}</h1>
+</header>
+{{- with .Content }}<div class="content-body section-intro">{{ . }}</div>{{ end }}
+<div class="listing-list">
+  {{- range .Pages.ByDate.Reverse }}
+  {{ partial "listing.html" . }}
+  {{- else }}
+  <p class="summary">{{ i18n "nothing_here" }}</p>
+  {{- end }}
+</div>
+{{ end }}

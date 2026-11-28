@@ -1,0 +1,10 @@
+{{- /* Metadados mostrados em listagens e no topo do post */ -}}
+<p class="content-meta">
+  <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format (i18n "date_format") }}</time>
+  {{- with .Params.platform }} · <span class="chip">{{ . }}</span>{{ end }}
+  {{- with .Params.difficulty }} · <span class="chip chip--{{ . | urlize }}">{{ . }}</span>{{ end }}
+  {{- with .Params.program }} · <span class="chip">{{ . }}</span>{{ end }}
+  {{- with .Params.severity }} · <span class="chip sev sev--{{ . | urlize }}">{{ . }}</span>{{ end }}
+  {{- with .Params.status }} · <span class="chip">{{ . }}</span>{{ end }}
+  {{- if .IsPage }} · {{ i18n "reading_time" .ReadingTime }}{{ end }}
+</p>

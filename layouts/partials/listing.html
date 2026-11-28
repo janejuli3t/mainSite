@@ -1,0 +1,5 @@
+<article class="listing-item">
+  <h3 class="listing-title"><a href="{{ .RelPermalink }}">{{ .Title }}</a></h3>
+  {{- partial "post-meta.html" . }}
+  {{- with .Description }}<p class="summary">{{ . }}</p>{{ else }}<p class="summary">{{ .Summary | plainify | truncate 180 }}</p>{{ end }}
+</article>

@@ -1,0 +1,130 @@
+baseURL = "https://seudominio.com/"
+title = "jane juliet"
+enableRobotsTXT = true
+summaryLength = 30
+
+# Idiomas: português na raiz (/) e inglês em /en/
+defaultContentLanguage = "pt-br"
+defaultContentLanguageInSubdir = false
+
+[params]
+  # Nome que aparece no topo e no rodapé (igual nos dois idiomas)
+  author = "jane juliet"
+
+[languages]
+
+  # ===================== PORTUGUÊS =====================
+  [languages.pt-br]
+    languageCode = "pt-br"
+    languageName = "PT-BR"
+    weight = 1
+
+    [languages.pt-br.params]
+      tagline = "Segurança ofensiva, CTFs e Bug Bounty."
+      description = "Blog e portfólio de cibersegurança: writeups de CTF, bug bounty e anotações de estudo."
+      # Painel "status" na sidebar (deixe vazio para esconder)
+      status = [
+        "Estudando: Active Directory Enumerations and Attacks",
+        "Próxima cert: CPTS",
+        "Plataformas: HTB, THM e Portswigger Academy",
+      ]
+
+    [[languages.pt-br.menus.main]]
+      name = "Início"
+      pageRef = "/"
+      weight = 10
+    [[languages.pt-br.menus.main]]
+      name = "Writeups"
+      pageRef = "/writeups"
+      weight = 20
+    [[languages.pt-br.menus.main]]
+      name = "Bug Bounty"
+      pageRef = "/bugbounty"
+      weight = 30
+    [[languages.pt-br.menus.main]]
+      name = "Estudos"
+      pageRef = "/estudos"
+      weight = 40
+    [[languages.pt-br.menus.main]]
+      name = "Experiências"
+      pageRef = "/experiencias"
+      weight = 45
+    [[languages.pt-br.menus.main]]
+      name = "Projetos"
+      pageRef = "/projetos"
+      weight = 50
+    [[languages.pt-br.menus.main]]
+      name = "Sobre"
+      pageRef = "/sobre"
+      weight = 60
+    [[languages.pt-br.menus.main]]
+      name = "Contato"
+      pageRef = "/contato"
+      weight = 70
+    [[languages.pt-br.menus.main]]
+      name = "Tags"
+      pageRef = "/tags"
+      weight = 80
+
+  # ===================== ENGLISH =====================
+  [languages.en]
+    languageCode = "en"
+    languageName = "EN"
+    weight = 2
+
+    [languages.en.params]
+      tagline = "Offensive security, CTFs and Bug Bounty."
+      description = "Cybersecurity blog and portfolio: CTF writeups, bug bounty and study notes."
+      status = [
+        "Studying: Active Directory Enumerations and Attacks",
+        "Next cert: CPTS",
+        "Platforms: HTB, THM and Portswigger Academy",
+      ]
+
+    # pageRef aponta para o arquivo em português; o Hugo usa a tradução (.en.md)
+    [[languages.en.menus.main]]
+      name = "Home"
+      pageRef = "/"
+      weight = 10
+    [[languages.en.menus.main]]
+      name = "Writeups"
+      pageRef = "/writeups"
+      weight = 20
+    [[languages.en.menus.main]]
+      name = "Bug Bounty"
+      pageRef = "/bugbounty"
+      weight = 30
+    [[languages.en.menus.main]]
+      name = "Studies"
+      pageRef = "/estudos"
+      weight = 40
+    [[languages.en.menus.main]]
+      name = "Experiences"
+      pageRef = "/experiencias"
+      weight = 45
+    [[languages.en.menus.main]]
+      name = "Projects"
+      pageRef = "/projetos"
+      weight = 50
+    [[languages.en.menus.main]]
+      name = "About"
+      pageRef = "/sobre"
+      weight = 60
+    [[languages.en.menus.main]]
+      name = "Contact"
+      pageRef = "/contato"
+      weight = 70
+    [[languages.en.menus.main]]
+      name = "Tags"
+      pageRef = "/tags"
+      weight = 80
+
+[taxonomies]
+  tag = "tags"
+
+[markup]
+  [markup.highlight]
+    style = "github-dark"
+    noClasses = true
+  [markup.goldmark.renderer]
+    unsafe = false

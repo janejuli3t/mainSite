@@ -1,0 +1,6 @@
+{{- /* Uso: {{< callout type="warning" title="Atenção" >}}texto{{< /callout >}}  tipos: info, warning, danger, tip */ -}}
+{{- $type := .Get "type" | default "info" }}
+<aside class="callout callout--{{ $type }}">
+  {{- with .Get "title" }}<p class="callout-title">{{ . }}</p>{{ end }}
+  {{ .Inner | markdownify }}
+</aside>

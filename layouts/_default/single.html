@@ -1,0 +1,25 @@
+{{ define "main" }}
+<article>
+  <header class="content-header">
+    <h1 class="content-title">{{ .Title }}</h1>
+    {{- if ne .Type "page" }}{{ partial "post-meta.html" . }}{{ end }}
+  </header>
+  {{- if and (gt .WordCount 400) (.Params.toc | default true) (ne .Type "page") }}
+  <details class="toc" open><summary>{{ i18n "toc" }}</summary>{{ .TableOfContents }}</details>
+  {{- end }}
+  <div class="content-body">
+    {{ .Content }}
+  </div>
+  {{- with .GetTerms "tags" }}
+  <p class="terms-list"><span class="terms-label">{{ i18n "tags" }}:</span>
+    {{- range . }} <a class="terms-link" href="{{ .RelPermalink }}">#{{ .LinkTitle }}</a>{{ end }}
+  </p>
+  {{- end }}
+  {{- if ne .Type "page" }}
+  <nav class="post-nav">
+    {{- with .PrevInSection }}<a href="{{ .RelPermalink }}">← {{ .Title }}</a>{{ else }}<span></span>{{ end }}
+    {{- with .NextInSection }}<a href="{{ .RelPermalink }}">{{ .Title }} →</a>{{ end }}
+  </nav>
+  {{- end }}
+</article>
+{{ end }}

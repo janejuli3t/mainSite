@@ -1,0 +1,21 @@
+# Textos fixos da interface em português
+skip_to_content = "Pular para o conteúdo"
+site_nav = "Navegação do site"
+nav = "Navegação"
+status = "Status"
+language = "Idioma"
+toc = "Índice"
+tags = "Tags"
+see_all = "ver todos"
+nothing_here = "Nada publicado aqui ainda."
+latest_writeups = "Últimos writeups"
+bug_bounty = "Bug Bounty"
+study_notes = "Anotações de estudo"
+projects = "Projetos"
+show_flag = "Mostrar flag"
+footer = "Conteúdo publicado apenas para fins educacionais. Testes realizados somente em ambientes autorizados."
+date_format = "02/01/2006"
+
+[reading_time]
+one = "{{ .Count }} min de leitura"
+other = "{{ .Count }} min de leitura"

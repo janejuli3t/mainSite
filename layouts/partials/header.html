@@ -1,0 +1,22 @@
+<header class="site-header">
+  <div class="wrapper">
+    <a class="site-title" href="{{ site.Home.RelPermalink }}">{{ site.Params.author }}</a>
+    <p class="site-tagline">{{ site.Params.tagline }}</p>
+    {{- /* Seletor de idioma: leva para a mesma página no outro idioma,
+           ou para a página inicial dele se a página ainda não tiver tradução */}}
+    {{- $page := . }}
+    <nav class="lang-switch" aria-label="{{ i18n "language" }}">
+      {{- range $i, $lang := site.Languages }}
+      {{- $url := "" }}
+      {{- range $page.AllTranslations }}{{ if eq .Language.Lang $lang.Lang }}{{ $url = .RelPermalink }}{{ end }}{{ end }}
+      {{- if not $url }}{{ range site.Home.AllTranslations }}{{ if eq .Language.Lang $lang.Lang }}{{ $url = .RelPermalink }}{{ end }}{{ end }}{{ end }}
+      {{- if $i }}<span class="lang-sep" aria-hidden="true">/</span>{{ end }}
+      {{- if eq $lang.Lang site.Language.Lang }}
+      <span class="lang-link is-current" aria-current="true">{{ $lang.LanguageName }}</span>
+      {{- else }}
+      <a class="lang-link" href="{{ $url }}" hreflang="{{ $lang.LanguageCode }}" lang="{{ $lang.LanguageCode }}">{{ $lang.LanguageName }}</a>
+      {{- end }}
+      {{- end }}
+    </nav>
+  </div>
+</header>

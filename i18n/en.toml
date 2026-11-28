@@ -1,0 +1,21 @@
+# Fixed interface strings in English
+skip_to_content = "Skip to content"
+site_nav = "Site navigation"
+nav = "Navigation"
+status = "Status"
+language = "Language"
+toc = "Contents"
+tags = "Tags"
+see_all = "see all"
+nothing_here = "Nothing published here yet."
+latest_writeups = "Latest writeups"
+bug_bounty = "Bug Bounty"
+study_notes = "Study notes"
+projects = "Projects"
+show_flag = "Show flag"
+footer = "Content published for educational purposes only. Tests performed only in authorized environments."
+date_format = "Jan 2, 2006"
+
+[reading_time]
+one = "{{ .Count }} min read"
+other = "{{ .Count }} min read"
