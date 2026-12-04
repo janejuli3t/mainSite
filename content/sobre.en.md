@@ -8,6 +8,11 @@ Hey! If you made it here, you've probably already read the intro on the *Home* p
 
 This space is for talking a bit about myself, not that I think I'm a big deal, but they say it's important to sell yourself... Besides, this is a blog, so I'll explain who I am, how I got into information security, what motivates me, what I like to do away from the computer: anime, music, the gym, books, games...
 
+## Blog Design
+
+As you can see, I went for the look of those old 2010 blogs, simply because I find it nostalgic, and it gives a more personal tone too. The background and the favicon are references to the anime Clannad, which marked my childhood. It's important to give proper credit: I was inspired by the personal blog of a friend named Joca, you can find him by searching for "Jocadbz" on GitHub
+
+
 ## How I got into Information Security:
 
 It's a long story with ups and downs, but, as Jack the Ripper used to say, let's go in parts. 🔪
